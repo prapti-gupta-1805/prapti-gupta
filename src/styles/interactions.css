@@ -1,0 +1,119 @@
+/* ==========================================================================
+   MICRO-INTERACTIONS — small, tactile responses. CSS-only where possible so
+   they cost nothing at rest. All transitions collapse under reduced motion
+   (see base.css).
+   ========================================================================== */
+
+/* — Row sweep: ink floods in from the left behind a list row — */
+.sweep {
+  position: relative;
+  isolation: isolate;
+}
+.sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--gutter) * -0.5);
+  z-index: -1;
+  background: var(--sweep, rgb(197 31 50 / 0.08));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 520ms var(--ease-ink);
+}
+.sweep:hover::before,
+.sweep:focus-within::before {
+  transform: scaleX(1);
+}
+/* children that nudge right while the row is lit */
+.sweep .nudge {
+  transition: transform 420ms var(--ease-ink), color 300ms var(--ease-ink);
+}
+.sweep:hover .nudge,
+.sweep:focus-within .nudge {
+  transform: translateX(0.6rem);
+}
+
+/* — Chips: ink fills the tag on hover, with a little wobble — */
+.chip {
+  transition: background-color 220ms var(--ease-ink), color 220ms var(--ease-ink), transform 260ms var(--ease-press);
+}
+.chip:hover {
+  background: currentColor;
+  transform: rotate(-3deg) translateY(-2px);
+}
+.chip:hover > span {
+  color: var(--chip-ink, var(--color-ivory));
+}
+
+/* — Screen-print misregistration that slips further on hover — */
+.misprint {
+  text-shadow: 0 0 0 transparent;
+  transition: text-shadow 380ms var(--ease-ink), transform 380ms var(--ease-ink);
+}
+.group:hover .misprint,
+.group:focus-within .misprint {
+  text-shadow: 0.035em 0.03em 0 var(--misprint, var(--color-ivory));
+  transform: translate(-0.02em, -0.02em);
+}
+
+/* — Giant outlined index numeral that slides in behind a row — */
+.ghost-num {
+  -webkit-text-stroke: 1.5px var(--ghost, var(--color-tattoo));
+  color: transparent;
+  opacity: 0.22;
+  transition: opacity 500ms var(--ease-ink), transform 700ms var(--ease-ink);
+}
+.group:hover .ghost-num,
+.group:focus-within .ghost-num {
+  opacity: 0.4;
+  transform: translateX(-1.5%);
+}
+
+/* — Stack words: lift and stamp — */
+.lift {
+  display: inline-block;
+  transition: transform 300ms var(--ease-press), color 200ms var(--ease-ink);
+}
+.lift:hover {
+  transform: translateY(-0.08em) rotate(-2deg) scale(1.04);
+  color: var(--color-char);
+}
+.lift:active {
+  transform: translateY(0.02em) rotate(-2deg) scale(0.97);
+  transition-duration: 80ms;
+}
+
+/* — Spinning star on row hover — */
+.spin-on-hover {
+  transition: transform 800ms var(--ease-ink);
+}
+.group:hover .spin-on-hover,
+.group:focus-within .spin-on-hover {
+  transform: rotate(180deg) scale(1.15);
+}
+
+/* — Ink underline that grows in on hover (wraps across lines) — */
+.ink-under {
+  background-image: linear-gradient(var(--color-blood), var(--color-blood));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  transition: background-size 600ms var(--ease-ink);
+}
+.group:hover .ink-under {
+  background-size: 100% 2px;
+}
+
+/* — Rubber stamp button (copy email) — */
+.stamp-btn {
+  transition: transform 200ms var(--ease-press), background-color 200ms, color 200ms;
+}
+.stamp-btn:hover {
+  transform: rotate(-4deg) scale(1.05);
+  background: var(--color-tattoo);
+  color: var(--color-char);
+}
+.stamp-btn:active {
+  transform: rotate(-4deg) scale(0.92);
+  transition-duration: 60ms;
+}
