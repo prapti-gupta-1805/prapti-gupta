@@ -71,14 +71,6 @@ export function Section({
             {hi}
           </span>
         </p>
-        <motion.span
-          className="rule-perf h-[1.5px] flex-1 origin-left opacity-50"
-          aria-hidden="true"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={inView}
-          transition={{ duration: 1.2, ease: EASE_INK }}
-        />
       </div>
       <div className="relative mb-12 lg:mb-16">
         <h2 id={`${id}-h`} className="display ink-erode text-[clamp(4rem,13vw,12rem)]" aria-label={label}>

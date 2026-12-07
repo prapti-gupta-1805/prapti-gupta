@@ -76,11 +76,11 @@ export function MobileMenu({ open, onClose, returnFocus, active }: Props) {
           <div className="halftone pointer-events-none absolute right-0 top-0 h-2/3 w-2/3 rotate-180 text-crimson opacity-60" aria-hidden="true" />
 
           <p className="label-mono relative mb-6 text-ivory/80">Index — {site.volume}</p>
-          <ul className="relative flex flex-col">
+          <ul className="relative flex flex-col divide-y-[1.5px] divide-ivory/20">
             {sections.map((s, i) => (
               <motion.li
                 key={s.id}
-                className="overflow-hidden border-t-[1.5px] border-ivory/35 last:border-b-[1.5px]"
+                className="overflow-hidden"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.15 }}

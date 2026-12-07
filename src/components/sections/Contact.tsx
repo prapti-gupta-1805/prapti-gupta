@@ -79,9 +79,9 @@ export function Contact({ n }: { n: number }) {
           <CopyStamp text={l.email} />
         </div>
       </Reveal>
-      <ul className="border-t-[1.5px] border-ash/40" style={{ ['--sweep' as string]: 'var(--color-tattoo)' }}>
+      <ul className="divide-y-[1.5px] divide-ash/25" style={{ ['--sweep' as string]: 'var(--color-tattoo)' }}>
         {rows.map((r) => (
-          <li key={r.label} className="border-b-[1.5px] border-ash/40">
+          <li key={r.label}>
             <a
               href={r.href}
               data-cursor-label={r.cursor}

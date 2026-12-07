@@ -101,9 +101,9 @@ export function About({ n }: { n: number }) {
         <div className="lg:col-span-5">
           <Reveal delay={0.15}>
             <h3 className="label-mono mb-5 text-blood">Wins</h3>
-            <ul className="mb-12 border-t-[1.5px] border-char">
+            <ul className="mb-12 divide-y-[1.5px] divide-char/20">
               {achievements.wins.map((w) => (
-                <li key={w.event} className="sweep group flex items-start gap-4 border-b-[1.5px] border-char py-4">
+                <li key={w.event} className="sweep group flex items-start gap-4 py-4">
                   <Star className="spin-on-hover mt-1.5 h-5 w-5 shrink-0 text-blood" />
                   <div className="nudge">
                     <p className="display text-[clamp(1.6rem,2.4vw,2.2rem)]">{w.event}</p>

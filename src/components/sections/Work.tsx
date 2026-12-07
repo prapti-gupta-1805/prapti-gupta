@@ -5,11 +5,11 @@ import { Chips, Points, Reveal, Section } from './Section';
 export function Work({ n }: { n: number }) {
   return (
     <Section id="work" n={n} label="Work" hi="काम" tone="dark" note="things i've shipped.">
-      <ol className="border-t-[1.5px] border-ash/40">
+      <ol className="divide-y-[1.5px] divide-ash/25">
         {projects.map((p, i) => {
           const num = String(i + 1).padStart(2, '0');
           return (
-            <li key={p.name} className="group relative overflow-hidden border-b-[1.5px] border-ash/40 py-12 lg:py-16">
+            <li key={p.name} className="group relative overflow-hidden py-12 lg:py-16">
               {/* giant outlined numeral behind the row; brightens on hover */}
               <span
                 className="ghost-num display pointer-events-none absolute -right-[2%] top-1/2 hidden -translate-y-1/2 select-none text-[clamp(10rem,24vw,22rem)] leading-none lg:block"

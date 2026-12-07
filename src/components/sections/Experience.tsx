@@ -4,9 +4,9 @@ import { Chips, Points, Reveal, Section } from './Section';
 export function Experience({ n }: { n: number }) {
   return (
     <Section id="experience" n={n} label="Experience" hi="अनुभव" tone="paper" note="where i've worked.">
-      <ol className="border-t-[1.5px] border-char">
+      <ol className="divide-y-[1.5px] divide-char/20">
         {experience.map((e) => (
-          <li key={e.org} className="sweep group border-b-[1.5px] border-char py-10 lg:py-12">
+          <li key={e.org} className="sweep group py-10 lg:py-12">
             <Reveal className="grid gap-6 lg:grid-cols-12 lg:gap-10">
               <p className="label-mono flex items-center gap-2 text-blood lg:col-span-3 lg:items-start lg:pt-3">
                 <span
