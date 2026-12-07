@@ -3,3 +3,20 @@ dist
 *.local
 .DS_Store
 *.tsbuildinfo
+
+# Vercel
+.vercel
+
+# Env files
+.env
+.env*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+Thumbs.db
