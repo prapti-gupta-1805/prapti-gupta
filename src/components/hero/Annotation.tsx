@@ -10,7 +10,11 @@ type Props = {
   rotate?: number;
   /** false: the text appears all at once with the fade instead of writing itself in */
   write?: boolean;
+  /** paper-coloured outline under text + arrow, so the note stays legible over type or art */
+  halo?: boolean;
 };
+
+const HALO_TEXT = { WebkitTextStroke: '0.22em var(--color-ivory)', paintOrder: 'stroke fill' } as const;
 
 const ARROWS = {
   left: { vb: '0 0 70 40', d: 'M66 26C50 30 30 30 10 18', head: 'M18 10L8 18L20 24' },
@@ -19,7 +23,7 @@ const ARROWS = {
 } as const;
 
 /** Marker-pen margin note that writes itself in. */
-export function Annotation({ show, text, arrow = 'left', className = '', rotate = -4, write = true }: Props) {
+export function Annotation({ show, text, arrow = 'left', className = '', rotate = -4, write = true, halo = false }: Props) {
   const a = arrow === 'none' ? null : ARROWS[arrow];
   return (
     <AnimatePresence>
@@ -35,6 +39,12 @@ export function Annotation({ show, text, arrow = 'left', className = '', rotate 
         >
           {a && (
             <svg viewBox={a.vb} className="h-[1.9em] w-auto shrink-0 overflow-visible" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              {halo && (
+                <g stroke="var(--color-ivory)" strokeWidth="7">
+                  <motion.path d={a.d} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, ease: EASE_INK }} />
+                  <motion.path d={a.head} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.2, delay: 0.38 }} />
+                </g>
+              )}
               <motion.path d={a.d} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, ease: EASE_INK }} />
               <motion.path d={a.head} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.2, delay: 0.38 }} />
             </svg>
@@ -43,6 +53,7 @@ export function Annotation({ show, text, arrow = 'left', className = '', rotate 
             initial={write ? { clipPath: 'inset(0 100% 0 0)' } : false}
             animate={{ clipPath: 'inset(0 0% 0 0)' }}
             transition={{ duration: 0.5, delay: a ? 0.25 : 0, ease: 'linear' }}
+            style={halo ? HALO_TEXT : undefined}
           >
             {text}
           </motion.span>

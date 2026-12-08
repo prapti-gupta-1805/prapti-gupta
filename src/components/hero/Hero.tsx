@@ -6,7 +6,6 @@ import { Dragon } from '../art/Dragon';
 import { Button } from '../ui/Button';
 import { InkUnderline } from '../ui/InkUnderline';
 import { EASE_INK } from '../motion';
-import { Annotation } from './Annotation';
 import { HeroTitle } from './HeroTitle';
 import { ScrollCue } from './ScrollCue';
 import { Stamp } from './Stamp';
@@ -21,7 +20,6 @@ export function Hero() {
   const desktop = useIsDesktop();
   const fine = useFinePointer();
   const [headHover, setHeadHover] = useState(false);
-  const [schoolHover, setSchoolHover] = useState(false);
 
   // Parallax: the beast drifts slower than the page as the hero scrolls away.
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -40,8 +38,11 @@ export function Hero() {
   };
 
 
-  const artFrame = desktop ? 'absolute inset-0' : 'absolute inset-x-0 top-[25svh] h-[62svh]';
-  const aspect = desktop ? 'xMinYMid slice' : 'xMaxYMin slice';
+  // Phone: a portrait-posed dragon in a frame matching its 1000×1400 viewBox (100vw × 140vw).
+  // The name is sized in vw too, so starting the frame at a vw offset keeps the head just under
+  // GUPTA on every phone width instead of drifting into it on shorter screens.
+  const artFrame = desktop ? 'absolute inset-0' : 'absolute inset-x-0 top-[calc(var(--nav-h)+52vw)] h-[140vw]';
+  const aspect = desktop ? 'xMinYMid slice' : 'xMidYMin slice';
 
   const fadeUp = (delay: number) => ({
     initial: reduced ? false : ({ opacity: 0, y: 18 } as const),
@@ -63,10 +64,11 @@ export function Hero() {
           <div className="ink-bloom h-full w-full">
             <Dragon
               layer={desktop ? 'under' : 'all'}
+              variant={desktop ? 'desktop' : 'mobile'}
               overRanges={OVER}
               withHead
               preserveAspectRatio={aspect}
-              className={`h-full w-full `}
+              className="h-full w-full"
             />
           </div>
         </motion.div>
@@ -124,6 +126,17 @@ export function Hero() {
                       transition={{ duration: 0.25 }}
                       className="text-blood"
                     >
+                      {/* paper halo under the arrow, so it reads over the red name */}
+                      <motion.path
+                        d="M780 150C815 132 852 150 880 196M866 172L882 199L897 176"
+                        fill="none"
+                        stroke="var(--color-ivory)"
+                        strokeWidth="9"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.4, ease: EASE_INK }}
+                      />
                       <motion.path
                         d="M780 150C815 132 852 150 880 196M866 172L882 199L897 176"
                         fill="none"
@@ -134,7 +147,8 @@ export function Hero() {
                         animate={{ pathLength: 1 }}
                         transition={{ duration: 0.4, ease: EASE_INK }}
                       />
-                      <text x="560" y="150" fill="currentColor" fontFamily="Permanent Marker, cursive" fontSize="27" transform="rotate(-5 660 140)">
+                      <text x="560" y="150" fill="currentColor" fontFamily="Permanent Marker, cursive" fontSize="27" transform="rotate(-5 660 140)"
+                        stroke="var(--color-ivory)" strokeWidth="7" strokeLinejoin="round" paintOrder="stroke">
                         hand-coded. no AI art.
                       </text>
                     </motion.g>
@@ -183,7 +197,20 @@ export function Hero() {
             text={`${site.education.school} · ${site.education.degree} · DELHI · `}
             className="absolute -right-5 -top-16 h-24 w-24 sm:-right-10 sm:-top-20 sm:h-32 sm:w-32 lg:-right-16 lg:top-[42%] lg:h-28 lg:w-28"
           />
-          <ul className="label-mono mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 pr-16 sm:pr-20" aria-label="At a glance">
+          {/* education: the card's lead line, always visible */}
+          <div className="mb-5 pr-16 sm:pr-20">
+            <p className="label-mono mb-1.5 text-ash-ink">Studying at</p>
+            <p className="display text-[clamp(2rem,8vw,2.6rem)] leading-[0.9] text-char">{site.education.school}</p>
+            <ul className="mt-3 flex flex-wrap items-center gap-2" aria-label="Degree">
+              <li className="label-mono border-[1.5px] border-char px-2.5 py-1 text-char">{site.education.programme}</li>
+              <li className="label-mono bg-blood px-2.5 py-1 text-ivory shadow-[3px_3px_0_var(--color-char)]">
+                Specialisation · {site.education.specialisation}
+              </li>
+              <li className="label-mono bg-char px-2.5 py-1 text-ivory">{site.education.year}</li>
+            </ul>
+          </div>
+
+          <ul className="label-mono mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t-[1.5px] border-dashed border-char/30 pt-3 text-ash-ink" aria-label="At a glance">
             <li>{site.location.label}</li>
             <li aria-hidden="true" className="text-blood">
               /
@@ -195,28 +222,6 @@ export function Hero() {
                   {d}
                 </span>
               ))}
-            </li>
-            <li aria-hidden="true" className="text-blood">
-              /
-            </li>
-            <li className="relative">
-              <span
-                tabIndex={0}
-                className="cursor-help underline decoration-blood decoration-dotted underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-blood"
-                aria-describedby="school-note"
-                onPointerEnter={() => setSchoolHover(true)}
-                onPointerLeave={() => setSchoolHover(false)}
-                onFocus={() => setSchoolHover(true)}
-                onBlur={() => setSchoolHover(false)}
-              >
-                {site.education.school}
-              </span>
-              <span id="school-note" className="sr-only">
-                {site.education.year}, {site.education.degree}
-              </span>
-              <span className="absolute bottom-[calc(100%+0.35rem)] left-0">
-                <Annotation show={schoolHover} text={`${site.education.year}, ${site.education.degree}`} arrow="none" rotate={-3} />
-              </span>
             </li>
           </ul>
 

@@ -15,6 +15,9 @@ export const site = {
   education: {
     school: 'USICT, GGSIPU',
     degree: 'B.Tech CSE (AI)',
+    /** the same degree split for display: base programme + specialisation */
+    programme: 'B.Tech CSE',
+    specialisation: 'AI',
     year: '3rd year',
     place: 'Delhi, India',
     cgpa: '8.40',

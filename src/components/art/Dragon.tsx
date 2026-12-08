@@ -1,5 +1,17 @@
 import { memo, useMemo, type ReactNode } from 'react';
-import { heroDragon, heroFlash, HERO_VIEWBOX } from '../../art/heroDragon';
+import {
+  heroDragon,
+  heroDragonMobile,
+  heroFlash,
+  heroFlashMobile,
+  HERO_MOBILE_VIEWBOX,
+  HERO_VIEWBOX,
+} from '../../art/heroDragon';
+
+const ART = {
+  desktop: { dragon: heroDragon, flash: heroFlash, box: HERO_VIEWBOX },
+  mobile: { dragon: heroDragonMobile, flash: heroFlashMobile, box: HERO_MOBILE_VIEWBOX },
+} as const;
 import { Ink } from './Ink';
 
 type Range = readonly [number, number];
@@ -8,6 +20,8 @@ const inRanges = (s: number, rs: readonly Range[]) => rs.some(([a, b]) => s >= a
 type Props = {
   /** "under" draws everything except the over-ranges (plus the flash), "over" draws only the over-ranges */
   layer: 'under' | 'over' | 'all';
+  /** which pose to draw: the wide desktop coil or the portrait phone S-curve */
+  variant?: keyof typeof ART;
   overRanges?: readonly Range[];
   /** whether the head belongs to this layer */
   withHead?: boolean;
@@ -26,6 +40,7 @@ type Props = {
  */
 export const Dragon = memo(function Dragon({
   layer,
+  variant = 'desktop',
   overRanges = [],
   withHead = layer !== 'under',
   headHitOnly = false,
@@ -35,22 +50,23 @@ export const Dragon = memo(function Dragon({
   onHeadEnter,
   onHeadLeave,
 }: Props) {
+  const { dragon, flash, box } = ART[variant];
   const chunks = useMemo(
     () =>
-      heroDragon.chunks.filter((c) =>
+      dragon.chunks.filter((c) =>
         layer === 'all' ? true : layer === 'over' ? inRanges(c.s, overRanges) : !inRanges(c.s, overRanges),
       ),
-    [layer, overRanges],
+    [dragon, layer, overRanges],
   );
   return (
     <svg
-      viewBox={`0 0 ${HERO_VIEWBOX.w} ${HERO_VIEWBOX.h}`}
+      viewBox={`0 0 ${box.w} ${box.h}`}
       preserveAspectRatio={preserveAspectRatio}
       className={className}
       aria-hidden="true"
       focusable="false"
     >
-      {layer !== 'over' && <Ink items={heroFlash} />}
+      {layer !== 'over' && <Ink items={flash} />}
       {chunks.map((c) => (
         <g key={c.s}>
           <Ink items={c.items} />
@@ -58,13 +74,13 @@ export const Dragon = memo(function Dragon({
       ))}
       {withHead && (
         <g
-          transform={heroDragon.head.transform}
+          transform={dragon.head.transform}
           style={{ ...(onHeadEnter ? { pointerEvents: 'visiblePainted' as const } : {}), ...(headHitOnly ? { opacity: 0 } : {}) }}
           data-cursor="dragon"
           onPointerEnter={onHeadEnter}
           onPointerLeave={onHeadLeave}
         >
-          <Ink items={heroDragon.head.items} />
+          <Ink items={dragon.head.items} />
         </g>
       )}
       {children}
