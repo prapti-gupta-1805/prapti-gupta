@@ -30,7 +30,7 @@ export function HeroTitle() {
   const [hover, setHover] = useState(false);
   return (
     <h1
-      className="display relative select-none text-blood"
+      className="display relative select-none text-crimson"
       style={{ fontSize: 'var(--fs-name-hero)' }}
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
