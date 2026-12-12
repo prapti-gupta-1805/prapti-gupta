@@ -10,10 +10,10 @@ export function Stack({ n }: { n: number }) {
           <Reveal
             key={s.group}
             delay={i * 0.05}
-            className="sweep group grid gap-3 py-6 lg:grid-cols-12 lg:gap-10 lg:py-8"
+            className="sweep group grid gap-3 py-5 lg:grid-cols-12 lg:gap-10 lg:py-6"
           >
-            <dt className="label-mono nudge lg:col-span-3 lg:pt-3">{s.group}</dt>
-            <dd className="display text-[clamp(2rem,4.6vw,4.4rem)] lg:col-span-9" style={{ lineHeight: 1.1 }}>
+            <dt className="label-mono nudge lg:col-span-3 lg:pt-2">{s.group}</dt>
+            <dd className="display text-[clamp(1.5rem,3vw,2.8rem)] lg:col-span-9" style={{ lineHeight: 1.1 }}>
               {s.items.map((it, j) => (
                 <Fragment key={it}>
                   <span className="whitespace-nowrap">
