@@ -101,7 +101,7 @@ export function About({ n }: { n: number }) {
         <div className="lg:col-span-5">
           <Reveal delay={0.15}>
             <h3 className="label-mono mb-5 text-blood">Wins</h3>
-            <ul className="mb-12 divide-y-[1.5px] divide-char/20">
+            <ul className="divide-y-[1.5px] divide-char/20">
               {achievements.wins.map((w) => (
                 <li key={w.event} className="sweep group flex items-start gap-4 py-4">
                   <Star className="spin-on-hover mt-1.5 h-5 w-5 shrink-0 text-blood" />
@@ -112,19 +112,6 @@ export function About({ n }: { n: number }) {
                       {'year' in w && w.year ? ` · ${w.year}` : ''}
                     </p>
                   </div>
-                </li>
-              ))}
-            </ul>
-            <h3 className="label-mono mb-5 text-blood">Research · {achievements.papers.length} papers authored</h3>
-            <ul className="space-y-4">
-              {achievements.papers.map((p, i) => (
-                <li key={p} className="group flex gap-4">
-                  <span className="display text-[1.6rem] leading-none text-blood transition-transform duration-500 group-hover:-rotate-6">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <p className="text-[1.15rem] italic leading-snug">
-                    <span className="ink-under">{p}</span>
-                  </p>
                 </li>
               ))}
             </ul>

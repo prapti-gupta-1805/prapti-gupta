@@ -26,6 +26,7 @@ export function Work({ n }: { n: number }) {
                   >
                     {p.name}
                   </h3>
+                  {p.award && <p className="label-mono mb-4 text-tattoo">★ {p.award}</p>}
                   <p className="marker mb-6 max-w-[26rem]" style={{ color: 'var(--color-ivory)' }}>
                     {p.tagline}
                   </p>
